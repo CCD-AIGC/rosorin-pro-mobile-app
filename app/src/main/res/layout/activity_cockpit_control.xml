@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/console_bg_deep">
+
+    <!-- Full-bleed Live MJPEG Video Stream Surface -->
+    <cn.orinconsole.autonomous.widget.MjpegCanvasView
+        android:id="@+id/cockpit_video_canvas"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Top Frosted Ice-Blue BJUT HUD Telemetry & Action Bar -->
+    <LinearLayout
+        android:id="@+id/cockpit_top_hud"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_gravity="top"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_hud_bar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp">
+
+        <ImageButton
+            android:id="@+id/btn_cockpit_back"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_chip_button"
+            android:contentDescription="返回"
+            android:padding="7dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_nav_back" />
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="6dp"
+            android:contentDescription="北京工业大学"
+            android:scaleType="fitCenter"
+            android:src="@drawable/logo_bjut_seal" />
+
+        <TextView
+            android:id="@+id/txt_cockpit_link_badge"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:minWidth="68dp"
+            android:singleLine="true"
+            android:text="WS 连接中…"
+            android:textColor="@color/console_accent_cyan"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <!-- Speed Slider -->
+        <TextView
+            android:id="@+id/txt_speed_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="速度 80%"
+            android:textColor="@color/console_text_primary"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <SeekBar
+            android:id="@+id/seek_chassis_speed"
+            android:layout_width="76dp"
+            android:layout_height="wrap_content"
+            android:max="100"
+            android:maxHeight="5dp"
+            android:minHeight="5dp"
+            android:progress="80"
+            android:progressDrawable="@drawable/progress_telemetry_seekbar"
+            android:splitTrack="false"
+            android:thumb="@drawable/thumb_telemetry_seekbar" />
+
+        <Button
+            android:id="@+id/btn_toggle_gravity"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_chip_button"
+            android:drawableStart="@drawable/ic_gravity_sensor"
+            android:drawablePadding="3dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingHorizontal="7dp"
+            android:text="重力:关"
+            android:textAllCaps="false"
+            android:textColor="@color/console_text_primary"
+            android:textSize="10.5sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_cockpit_to_mission"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_secondary_cta"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingHorizontal="7dp"
+            android:text="AI任务"
+            android:textAllCaps="false"
+            android:textColor="@color/console_accent_cyan"
+            android:textSize="10.5sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btn_toggle_arm_drawer"
+            android:layout_width="33dp"
+            android:layout_height="33dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_chip_button"
+            android:contentDescription="六轴机械臂"
+            android:padding="6dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_arm_control" />
+
+        <ImageButton
+            android:id="@+id/btn_capture_snapshot"
+            android:layout_width="33dp"
+            android:layout_height="33dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_chip_button"
+            android:contentDescription="抓拍快照"
+            android:padding="6dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_camera_capture" />
+
+        <ImageButton
+            android:id="@+id/btn_cockpit_fullscreen"
+            android:layout_width="33dp"
+            android:layout_height="33dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_chip_button"
+            android:contentDescription="沉浸全屏"
+            android:padding="6dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_fullscreen_enter" />
+
+        <ImageButton
+            android:id="@+id/btn_cockpit_help"
+            android:layout_width="33dp"
+            android:layout_height="33dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_chip_button"
+            android:contentDescription="帮助"
+            android:padding="6dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_help_info" />
+
+        <ImageButton
+            android:id="@+id/btn_cockpit_hide_hud"
+            android:layout_width="33dp"
+            android:layout_height="33dp"
+            android:background="@drawable/bg_chip_button"
+            android:contentDescription="收起顶栏"
+            android:padding="6dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_toolbar_hide" />
+    </LinearLayout>
+
+    <!-- Floating Restore HUD Pill when Top HUD is Collapsed -->
+    <Button
+        android:id="@+id/btn_restore_hud"
+        android:layout_width="wrap_content"
+        android:layout_height="32dp"
+        android:layout_gravity="top|start"
+        android:layout_margin="10dp"
+        android:background="@drawable/bg_hud_bar"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:paddingHorizontal="12dp"
+        android:text="展开顶栏 HUD"
+        android:textAllCaps="false"
+        android:textColor="@color/console_accent_cyan"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <!-- Floating Gravity Zero-Calibration Pill -->
+    <Button
+        android:id="@+id/btn_gravity_rezero"
+        android:layout_width="wrap_content"
+        android:layout_height="32dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="14dp"
+        android:layout_marginBottom="168dp"
+        android:background="@drawable/bg_hud_bar"
+        android:drawableStart="@drawable/ic_gravity_sensor"
+        android:drawablePadding="5dp"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:paddingHorizontal="11dp"
+        android:text="重力控车中 · 校准零点"
+        android:textAllCaps="false"
+        android:textColor="@color/console_accent_emerald"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <!-- Bottom-Left Omnidirectional Vector Joystick -->
+    <cn.orinconsole.autonomous.widget.OmniVectorPadView
+        android:id="@+id/omni_vector_pad"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="12dp"
+        android:layout_marginBottom="12dp"
+        android:clickable="true" />
+
+    <!-- Bottom-Center Live Telemetry Readout + Camera Pan Controls -->
+    <LinearLayout
+        android:id="@+id/cockpit_bottom_center_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginEnd="14dp"
+        android:layout_marginBottom="14dp"
+        android:background="@drawable/bg_hud_bar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="6dp">
+
+        <ImageButton
+            android:id="@+id/btn_cam_pan_left"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_chip_button"
+            android:contentDescription="云台左转"
+            android:padding="7dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_camera_pan_left" />
+
+        <TextView
+            android:id="@+id/txt_cockpit_telemetry"
+            android:layout_width="156dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="6dp"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:text="Twist(0.00, 0.00, 0.00)\nJ1 云台偏航: 0°"
+            android:textColor="@color/console_text_primary"
+            android:textSize="9.5sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btn_cam_pan_right"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_chip_button"
+            android:contentDescription="云台右转"
+            android:padding="7dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_camera_pan_right" />
+    </LinearLayout>
+
+    <!-- Bottom-Right Chassis Spin Cluster -->
+    <LinearLayout
+        android:id="@+id/cockpit_spin_cluster"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="18dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/btn_spin_ccw"
+            android:layout_width="58dp"
+            android:layout_height="58dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="左旋"
+            android:scaleType="fitCenter"
+            android:src="@drawable/sel_turn_left" />
+
+        <ImageButton
+            android:id="@+id/btn_spin_cw"
+            android:layout_width="58dp"
+            android:layout_height="58dp"
+            android:layout_marginStart="6dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="右旋"
+            android:scaleType="fitCenter"
+            android:src="@drawable/sel_turn_right" />
+    </LinearLayout>
+
+    <!-- Right-Side Collapsible 6-DOF Bus Servo Arm Drawer (IDs 1..5, 10) -->
+    <LinearLayout
+        android:id="@+id/drawer_six_axis_arm"
+        android:layout_width="274dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="64dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_glass_panel"
+        android:orientation="vertical"
+        android:padding="10dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="六轴机械臂 (deg)"
+                android:textColor="@color/console_accent_cyan"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btn_arm_send_toggle"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_chip_button"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingHorizontal="8dp"
+                android:text="下发:开"
+                android:textAllCaps="false"
+                android:textColor="@color/console_accent_emerald"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btn_arm_home_reset"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:background="@drawable/bg_primary_button"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingHorizontal="9dp"
+                android:text="归中复位"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="8dp"
+            android:background="#C7E2F6" />
+
+        <LinearLayout
+            android:id="@+id/container_arm_joints"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical" />
+    </LinearLayout>
+
+</FrameLayout>

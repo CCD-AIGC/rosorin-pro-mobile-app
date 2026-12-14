@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Orin 自主智控台</string>
+    <string name="portal_subtitle">ROS 2 自主洁净室控制端 · 独立协议适配架构</string>
+    <string name="btn_ap_preset">车机直连热点 (192.168.149.1)</string>
+    <string name="btn_loopback_preset">本地调试回环 (127.0.0.1)</string>
+    <string name="btn_udp_discover">UDP 9027 局域网扫描</string>
+    <string name="btn_open_cockpit">进入全向驾舱与六轴机械臂台</string>
+    <string name="btn_open_missions">进入 ROS 2 自主任务中枢</string>
+    <string name="cockpit_title">Orin 全向底盘 · 云台 · 六轴机械臂驾舱</string>
+    <string name="mission_title">ROS 2 自主视觉与激光雷达任务中枢</string>
+</resources>

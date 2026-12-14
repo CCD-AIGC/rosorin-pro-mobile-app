@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="console_bg_deep">#ECF5FC</color>
+    <color name="console_bg_panel">#FAFFFFFF</color>
+    <color name="console_bg_card">#FFFFFF</color>
+    <color name="console_bg_elevated">#E5F2FC</color>
+    <color name="console_stroke_subtle">#BBDDF2</color>
+    <color name="console_accent_cyan">#1D78B8</color>
+    <color name="console_accent_blue">#3892CC</color>
+    <color name="console_accent_amber">#C26503</color>
+    <color name="console_accent_emerald">#06845C</color>
+    <color name="console_accent_rose">#CF1D42</color>
+    <color name="console_text_primary">#13375B</color>
+    <color name="console_text_secondary">#4B6F91</color>
+    <color name="console_text_muted">#7C9DBB</color>
+</resources>
